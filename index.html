@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sulakna &amp; Chathushka — Wedding Invitation</title>
+<link rel="icon" href="assets/SC.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="invitation-screen" class="screen">
+  <div class="card">
+    <img src="assets/1.jpg" alt="Wedding invitation">
+    <div class="guest-name" id="guest-name"></div>
+  </div>
+  <div class="actions">
+    <button id="rsvp-btn">RSVP</button>
+  </div>
+</div>
+
+<div id="rsvp-overlay" class="rsvp-overlay">
+  <div class="rsvp-panel" role="dialog" aria-modal="true" aria-labelledby="rsvp-title">
+    <button type="button" class="rsvp-close" id="rsvp-close" aria-label="Close">&times;</button>
+
+    <form id="rsvp-form" class="rsvp-form">
+      <h2 id="rsvp-title" class="rsvp-title">RSVP</h2>
+
+      <label class="rsvp-field">
+        <span class="rsvp-label">Full Name</span>
+        <input type="text" id="rsvp-name" name="name" placeholder="Your Name" required>
+      </label>
+
+      <label class="rsvp-field">
+        <span class="rsvp-label">Contact Number</span>
+        <input type="tel" id="rsvp-contact" name="contact" placeholder="+94 XX XXX XXXX" required>
+      </label>
+
+      <div class="rsvp-field">
+        <span class="rsvp-label">Attending?</span>
+        <div class="rsvp-toggle" id="rsvp-attending" role="radiogroup">
+          <button type="button" class="rsvp-toggle-btn active" data-value="Joyfully Accepts" role="radio" aria-checked="true">Joyfully Accept</button>
+          <button type="button" class="rsvp-toggle-btn" data-value="Regretfully Declines" role="radio" aria-checked="false">Regretfully Decline</button>
+        </div>
+      </div>
+
+      <label class="rsvp-field">
+        <span class="rsvp-label">Guests</span>
+        <select id="rsvp-guests" name="guests">
+          <option value="1">1 Person</option>
+          <option value="2">2 People</option>
+          <option value="3">3 People</option>
+          <option value="4">4 People</option>
+          <option value="5">5 People</option>
+          <option value="6">6 People</option>
+        </select>
+      </label>
+
+      <p class="rsvp-error" id="rsvp-error" hidden></p>
+
+      <button type="submit" class="rsvp-submit" id="rsvp-submit">
+        <span>Send RSVP</span>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+      </button>
+    </form>
+
+    <div id="rsvp-success" class="rsvp-success" hidden>
+      <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"></circle><path d="M8 12.5l2.5 2.5L16 9" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      <h3>Thank you!</h3>
+      <p>Your RSVP has been received.</p>
+      <button type="button" class="rsvp-submit" id="rsvp-done">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

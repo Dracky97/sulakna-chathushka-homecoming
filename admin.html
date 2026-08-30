@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guest List Admin — Sulakna &amp; Chathushka</title>
+<link rel="icon" href="assets/SC.png">
+<link rel="stylesheet" href="css/admin.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="admin-header">
+  <img src="assets/SC.png" alt="SC monogram" class="admin-logo">
+  <div>
+    <h1>Guest Invitation Links</h1>
+    <p class="subtitle">Sulakna &amp; Chathushka's Wedding</p>
+  </div>
+</header>
+
+<main class="admin-main">
+
+  <section class="panel">
+    <h2>Site link</h2>
+    <p class="hint">This is the address guests will open. Change it if this invitation is hosted somewhere other than where this admin page currently is.</p>
+    <input type="text" id="base-url" class="text-input">
+  </section>
+
+  <section class="panel">
+    <h2>Add guests</h2>
+    <p class="hint">Enter one guest name per line. A unique invitation link is generated for each.</p>
+    <textarea id="bulk-names" rows="4" placeholder="e.g.&#10;Mr. &amp; Mrs. Perera&#10;Nimal Silva&#10;The Fernando Family"></textarea>
+    <button id="add-btn" class="btn">Generate Links</button>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head-row">
+      <h2>Guest list <span id="count-badge" class="badge">0</span></h2>
+      <div class="panel-head-actions">
+        <input type="text" id="search-input" class="text-input search" placeholder="Search guest...">
+        <button id="export-btn" class="btn secondary">Export CSV</button>
+      </div>
+    </div>
+    <div id="empty-state" class="empty-state">No guests added yet.</div>
+    <div class="table-wrap">
+      <table id="guest-table" class="guest-table" hidden>
+        <thead>
+          <tr>
+            <th>Guest name</th>
+            <th>Invitation link</th>
+            <th class="actions-col">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="guest-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<div id="image-modal" class="image-modal">
+  <div class="image-modal-panel">
+    <button type="button" class="image-modal-close" id="image-modal-close" aria-label="Close">&times;</button>
+    <p class="image-modal-title" id="image-modal-title">Invitation</p>
+    <div class="image-modal-preview-wrap">
+      <img id="image-modal-preview" alt="Invitation preview">
+    </div>
+    <div class="image-modal-actions">
+      <button type="button" class="btn" id="image-modal-download">Download JPEG</button>
+      <button type="button" class="btn secondary" id="image-modal-share">Share</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/admin.js"></script>
+</body>
+</html>
